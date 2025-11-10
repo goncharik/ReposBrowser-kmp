@@ -28,11 +28,10 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.honcharenko.reposbrowser.data.model.Repository
-import com.honcharenko.reposbrowser.ui.theme.StarYellow
 
 /**
- * Repository card component.
- * Displays repository information including owner avatar, name, description, and stats.
+ * Repository card component. Displays repository information including owner avatar, name,
+ * description, and stats.
  *
  * @param repository Repository data to display
  * @param isFavorite Whether the repository is favorited
@@ -42,47 +41,25 @@ import com.honcharenko.reposbrowser.ui.theme.StarYellow
  */
 @Composable
 fun RepositoryCard(
-    repository: Repository,
-    isFavorite: Boolean,
-    onFavoriteClick: () -> Unit,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier
+        repository: Repository,
+        isFavorite: Boolean,
+        onFavoriteClick: () -> Unit,
+        onClick: () -> Unit,
+        modifier: Modifier = Modifier
 ) {
     Card(
-        modifier = modifier
-            .fillMaxWidth()
-            .clickable(onClick = onClick),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surface
-        ),
-        elevation = CardDefaults.cardElevation(
-            defaultElevation = 2.dp
-        )
+            modifier = modifier.fillMaxWidth().clickable(onClick = onClick),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+            elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
     ) {
-        Column(
-            modifier = Modifier.padding(16.dp)
-        ) {
+        Column(modifier = Modifier.padding(16.dp)) {
             // Header row with avatar and owner name
-            Row(
-                verticalAlignment = Alignment.CenterVertically
-            ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
                 // Owner avatar
                 AsyncImage(
-                    model = repository.ownerAvatarUrl,
-                    contentDescription = "${repository.ownerLogin}'s avatar",
-                    modifier = Modifier
-                        .size(40.dp)
-                        .clip(CircleShape),
-                    onLoading = {
-                        println("Loading image: ${repository.ownerAvatarUrl}")
-                    },
-                    onSuccess = {
-                        println("Successfully loaded image: ${repository.ownerAvatarUrl}")
-                    },
-                    onError = { state ->
-                        println("Error loading image: ${repository.ownerAvatarUrl}")
-                        println("Error: ${state.result.throwable.message}")
-                    }
+                        model = repository.ownerAvatarUrl,
+                        contentDescription = "${repository.ownerLogin}'s avatar",
+                        modifier = Modifier.size(40.dp).clip(CircleShape)
                 )
 
                 Spacer(modifier = Modifier.width(12.dp))
@@ -90,20 +67,25 @@ fun RepositoryCard(
                 // Repository name
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = repository.nameWithOwner,
-                        style = MaterialTheme.typography.titleMedium,
-                        color = MaterialTheme.colorScheme.primary,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
+                            text = repository.nameWithOwner,
+                            style = MaterialTheme.typography.titleMedium,
+                            color = MaterialTheme.colorScheme.primary,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
                     )
                 }
 
                 // Favorite button
                 IconButton(onClick = onFavoriteClick) {
                     Icon(
-                        imageVector = if (isFavorite) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
-                        contentDescription = if (isFavorite) "Remove from favorites" else "Add to favorites",
-                        tint = if (isFavorite) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant
+                            imageVector =
+                                    if (isFavorite) Icons.Default.Favorite
+                                    else Icons.Default.FavoriteBorder,
+                            contentDescription =
+                                    if (isFavorite) "Remove from favorites" else "Add to favorites",
+                            tint =
+                                    if (isFavorite) MaterialTheme.colorScheme.error
+                                    else MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             }
@@ -112,24 +94,22 @@ fun RepositoryCard(
             if (!repository.description.isNullOrBlank()) {
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
-                    text = repository.description,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    maxLines = 3,
-                    overflow = TextOverflow.Ellipsis
+                        text = repository.description,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        maxLines = 3,
+                        overflow = TextOverflow.Ellipsis
                 )
             }
 
             // Stats row
             Spacer(modifier = Modifier.height(12.dp))
-            Row(
-                verticalAlignment = Alignment.CenterVertically
-            ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
                 // Stars
                 StatItem(
-                    icon = Icons.Default.Star,
-                    count = repository.stargazersCount,
-                    contentDescription = "Stars"
+                        icon = Icons.Default.Star,
+                        count = repository.stargazersCount,
+                        contentDescription = "Stars"
                 )
 
                 Spacer(modifier = Modifier.width(16.dp))
@@ -140,9 +120,9 @@ fun RepositoryCard(
                         // Language color indicator (if available)
                         // For now, just show the language name
                         Text(
-                            text = repository.language,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                                text = repository.language,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                 }

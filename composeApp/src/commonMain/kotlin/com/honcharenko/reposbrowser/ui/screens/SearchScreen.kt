@@ -254,8 +254,6 @@ private fun RepositoryList(
         }
 
         // Spacer at the end for better UX
-        if (hasNextPage && !isLoadingMore && repositories.isNotEmpty()) {
-            item { Spacer(modifier = Modifier.height(58.dp)) }
-        }
+        item { Spacer(modifier = Modifier.height(58.dp)) }
     }
 }

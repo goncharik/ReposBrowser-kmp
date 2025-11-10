@@ -1,6 +1,7 @@
 package com.honcharenko.reposbrowser.ui.screens
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -32,6 +33,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
@@ -405,6 +407,8 @@ private fun LanguagesSection(details: RepositoryDetails) {
 /** Links section (homepage, GitHub URL) */
 @Composable
 private fun LinksSection(homepageUrl: String?, repoUrl: String) {
+    val uriHandler = LocalUriHandler.current
+
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(
                 text = "Links",
@@ -418,7 +422,8 @@ private fun LinksSection(homepageUrl: String?, repoUrl: String) {
             Text(
                     text = "Homepage: $homepageUrl",
                     style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.primary
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.clickable { uriHandler.openUri(homepageUrl) }
             )
         }
 
@@ -426,7 +431,8 @@ private fun LinksSection(homepageUrl: String?, repoUrl: String) {
         Text(
                 text = "GitHub: $repoUrl",
                 style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.primary
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.clickable { uriHandler.openUri(repoUrl) }
         )
     }
 }
