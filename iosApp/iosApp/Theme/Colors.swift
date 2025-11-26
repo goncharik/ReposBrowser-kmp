@@ -1,21 +1,20 @@
 import SwiftUI
 
 extension Color {
-    // MARK: - Light Theme Colors
+    // MARK: - Light Theme Color Definitions
 
-    static let gitHubPrimary = Color(hex: "0969DA")
-    static let gitHubPrimaryDark = Color(hex: "0550AE")
-    static let gitHubError = Color(hex: "CF222E")
-    static let gitHubSuccess = Color(hex: "1A7F37")
-    static let gitHubBackground = Color(hex: "FFFFFF")
-    static let gitHubSurface = Color(hex: "F6F8FA")
-    static let gitHubOnSurface = Color(hex: "57606A")
-    static let gitHubOnSurfaceVariant = Color(hex: "8C959F")
-    static let gitHubBorder = Color(hex: "D0D7DE")
+    static let gitHubPrimaryLight = Color(hex: "0969DA")
+    static let gitHubErrorLight = Color(hex: "CF222E")
+    static let gitHubSuccessLight = Color(hex: "1A7F37")
+    static let gitHubBackgroundLight = Color(hex: "FFFFFF")
+    static let gitHubSurfaceLight = Color(hex: "F6F8FA")
+    static let gitHubOnSurfaceLight = Color(hex: "57606A")
+    static let gitHubOnSurfaceVariantLight = Color(hex: "8C959F")
+    static let gitHubBorderLight = Color(hex: "D0D7DE")
 
-    // MARK: - Dark Theme Colors
+    // MARK: - Dark Theme Color Definitions
 
-    static let gitHubPrimaryDark_Dark = Color(hex: "58A6FF")
+    static let gitHubPrimaryDark = Color(hex: "58A6FF")
     static let gitHubErrorDark = Color(hex: "FF7B72")
     static let gitHubSuccessDark = Color(hex: "3FB950")
     static let gitHubBackgroundDark = Color(hex: "0D1117")
@@ -26,10 +25,33 @@ extension Color {
 
     // MARK: - Special Colors
 
-    static let starYellow = Color(hex: "FFAA00")
+    static let starYellowLight = Color(hex: "FFAA00")
     static let starYellowDark = Color(hex: "E3B341")
 
+    // MARK: - Adaptive Colors (Auto Dark Mode)
+
+    static let gitHubPrimary = Color(light: gitHubPrimaryLight, dark: gitHubPrimaryDark)
+    static let gitHubError = Color(light: gitHubErrorLight, dark: gitHubErrorDark)
+    static let gitHubSuccess = Color(light: gitHubSuccessLight, dark: gitHubSuccessDark)
+    static let gitHubBackground = Color(light: gitHubBackgroundLight, dark: gitHubBackgroundDark)
+    static let gitHubSurface = Color(light: gitHubSurfaceLight, dark: gitHubSurfaceDark)
+    static let gitHubOnSurface = Color(light: gitHubOnSurfaceLight, dark: gitHubOnSurfaceDark)
+    static let gitHubOnSurfaceVariant = Color(light: gitHubOnSurfaceVariantLight, dark: gitHubOnSurfaceVariantDark)
+    static let gitHubBorder = Color(light: gitHubBorderLight, dark: gitHubBorderDark)
+    static let starYellow = Color(light: starYellowLight, dark: starYellowDark)
+
     // MARK: - Helper Initializer
+
+    init(light: Color, dark: Color) {
+        self.init(uiColor: UIColor { traitCollection in
+            switch traitCollection.userInterfaceStyle {
+            case .dark:
+                return UIColor(dark)
+            default:
+                return UIColor(light)
+            }
+        })
+    }
 
     init(hex: String) {
         let hex = hex.trimmingCharacters(in: CharacterSet.alphanumerics.inverted)

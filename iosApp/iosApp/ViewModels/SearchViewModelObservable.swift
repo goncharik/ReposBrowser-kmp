@@ -3,7 +3,7 @@ import ComposeApp
 import Combine
 
 @MainActor
-class SearchViewModelObservable: ObservableObject {
+final class SearchViewModelObservable: ObservableObject {
     private let viewModel: SearchViewModel
 
     @Published var searchQuery: String = ""
@@ -16,7 +16,7 @@ class SearchViewModelObservable: ObservableObject {
 
     init() {
         // Get ViewModel from Koin
-        viewModel = KoinHelperKt.getSearchViewModel()
+        viewModel = KoinHelper().getSearchViewModel()
     }
 
     /// Start observing ViewModel state flows
@@ -33,7 +33,7 @@ class SearchViewModelObservable: ObservableObject {
             // Observe repositories
             group.addTask { @MainActor in
                 for await value in self.viewModel.repositories {
-                    self.repositories = value.map { $0 as! Repository_ }
+                    self.repositories = value
                 }
             }
 
@@ -68,7 +68,7 @@ class SearchViewModelObservable: ObservableObject {
             // Observe favoritesMap
             group.addTask { @MainActor in
                 for await value in self.viewModel.favoritesMap {
-                    self.favoritesMap = value as! [String: KotlinBoolean]
+                    self.favoritesMap = value
                 }
             }
         }

@@ -3,7 +3,7 @@ import ComposeApp
 import Combine
 
 @MainActor
-class FavoritesViewModelObservable: ObservableObject {
+final class FavoritesViewModelObservable: ObservableObject {
     private let viewModel: FavoritesViewModel
 
     @Published var favorites: [Repository_] = []
@@ -13,7 +13,7 @@ class FavoritesViewModelObservable: ObservableObject {
 
     init() {
         // Get ViewModel from Koin
-        viewModel = KoinHelperKt.getFavoritesViewModel()
+        viewModel = KoinHelper().getFavoritesViewModel()
     }
 
     /// Start observing ViewModel state flows
@@ -23,7 +23,7 @@ class FavoritesViewModelObservable: ObservableObject {
             // Observe favorites
             group.addTask { @MainActor in
                 for await value in self.viewModel.favorites {
-                    self.favorites = value.map { $0 as! Repository_ }
+                    self.favorites = value
                 }
             }
 
