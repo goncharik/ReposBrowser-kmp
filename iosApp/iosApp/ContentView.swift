@@ -4,31 +4,12 @@ import ComposeApp
 
 // MARK: - Compose View Wrappers
 
-struct SearchComposeView: UIViewControllerRepresentable {
-    let onRepositoryClick: (Repository_) -> Void
-
-    func makeUIViewController(context: Context) -> UIViewController {
-        return MainViewControllerKt.SearchViewController(onRepositoryClick: onRepositoryClick)
-    }
-    
-    func updateUIViewController(_ uiViewController: UIViewController, context: Context) {}
-}
-
+// RepoDetailsScreen remains in Compose Multiplatform
 struct RepositoryDetailsComposeView: UIViewControllerRepresentable {
     let repository: Repository_
 
     func makeUIViewController(context: Context) -> UIViewController {
         return MainViewControllerKt.RepoDetailsViewController(repository: repository)
-    }
-
-    func updateUIViewController(_ uiViewController: UIViewController, context: Context) {}
-}
-
-struct FavoritesComposeView: UIViewControllerRepresentable {
-    let onRepositoryClick: (Repository_) -> Void
-
-    func makeUIViewController(context: Context) -> UIViewController {
-        return MainViewControllerKt.FavoritesViewController(onRepositoryClick: onRepositoryClick)
     }
 
     func updateUIViewController(_ uiViewController: UIViewController, context: Context) {}
@@ -42,13 +23,13 @@ struct ContentView: View {
 
     var body: some View {
         TabView {
+            // Search Tab - Native SwiftUI
             NavigationStack {
-                SearchComposeView(onRepositoryClick: { repository in
+                SearchView(onRepositoryClick: { repository in
                     searchSelectedRepository = repository
                 })
                 .navigationTitle("Search")
                 .navigationBarTitleDisplayMode(.large)
-                .ignoresSafeArea(edges: .bottom)
                 .navigationDestination(item: $searchSelectedRepository) { repository in
                     RepositoryDetailsComposeView(repository: repository)
                         .navigationTitle(repository.name)
@@ -60,13 +41,13 @@ struct ContentView: View {
                 Label("Search", systemImage: "magnifyingglass")
             }
 
+            // Favorites Tab - Native SwiftUI
             NavigationStack {
-                FavoritesComposeView(onRepositoryClick: { repository in
+                FavoritesView(onRepositoryClick: { repository in
                     favoritesSelectedRepository = repository
                 })
                 .navigationTitle("Favorites")
                 .navigationBarTitleDisplayMode(.large)
-                .ignoresSafeArea(edges: .bottom)
                 .navigationDestination(item: $favoritesSelectedRepository) { repository in
                     RepositoryDetailsComposeView(repository: repository)
                         .navigationTitle(repository.name)
